@@ -14,7 +14,10 @@
     }, true);
 
     new MutationObserver(() => {
-        if (digitada && raiz.classList.contains('noVNC_connected')) {
+        if (!raiz.classList.contains('noVNC_connected')) return;
+        // Conectou: se a conexão cair (o Android pausa o Chrome em segundo plano), pode preencher de novo.
+        tentou = false;
+        if (digitada) {
             localStorage.setItem(CHAVE, digitada);
             digitada = null;
         }
@@ -24,7 +27,7 @@
         const janela = document.getElementById('noVNC_credentials_dlg');
         new MutationObserver(() => {
             const salva = localStorage.getItem(CHAVE);
-            // Uma tentativa só: se a senha mudou, a janela volta para digitar.
+            // Uma tentativa por conexão: se a senha mudou, a janela volta para digitar.
             if (tentou || !salva || !janela.classList.contains('noVNC_open')) return;
             tentou = true;
             document.getElementById('noVNC_password_input').value = salva;

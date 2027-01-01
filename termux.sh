@@ -55,7 +55,7 @@ if debian test -s /home/$USUARIO/.claude/.credentials.json; then
             if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then
                 sleep 1
                 am start -a android.intent.action.VIEW -f 0x10001000 \\
-                    -d 'http://localhost:6080/tela.html?resize=scale&autoconnect=true'
+                    -d 'http://localhost:6080/tela.html?resize=scale&autoconnect=true&reconnect=true'
                 break
             fi
             sleep 1

@@ -93,7 +93,7 @@ fi
 
 # Página do noVNC que lembra a senha da tela neste navegador.
 sudo install -m 644 "$ORIGEM/lembrar-senha.js" /usr/share/novnc/lembrar-senha.js
-sed 's|</head>|<script src="lembrar-senha.js?v=2"></script></head>|' /usr/share/novnc/vnc.html | sudo tee /usr/share/novnc/tela.html >/dev/null
+sed 's|</head>|<script src="lembrar-senha.js?v=3"></script></head>|' /usr/share/novnc/vnc.html | sudo tee /usr/share/novnc/tela.html >/dev/null
 grep -q lembrar-senha.js /usr/share/novnc/tela.html || erro "não consegui criar a página da tela."
 
 for s in iniciar parar verificar; do
