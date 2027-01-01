@@ -31,7 +31,7 @@ if ! pgrep -f "websockify.*$PORTA_WEB" >/dev/null; then
     sleep 1
 fi
 
-if ! curl -fsS -o /dev/null "http://127.0.0.1:$PORTA_WEB/vnc.html"; then
+if ! curl -fsS -o /dev/null "http://127.0.0.1:$PORTA_WEB/tela.html"; then
     echo "A tela não abriu. Veja os arquivos .log em $BASE" >&2
     exit 1
 fi
@@ -39,7 +39,7 @@ fi
 cat <<FIM
 
 Tela do navegador: abra no Chrome do tablet
-  http://localhost:$PORTA_WEB/vnc.html?resize=scale
+  http://localhost:$PORTA_WEB/tela.html?resize=scale
 Senha da tela: $(cat "$CONFIG/senha.txt")
 
 Se o Android perguntar, permita a porta $PORTA_WEB e recuse a $PORTA_VNC.

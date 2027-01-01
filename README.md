@@ -51,7 +51,7 @@ Se a verificação final avisar que há pouca memória, rode `sh instalar.sh --s
 ## Usar
 
 1. No Terminal, digite `bi`. Na primeira vez, entre com a sua conta Claude e aprove o servidor `playwright`.
-2. Abra no Chrome do tablet o endereço que aparecer e digite a senha mostrada.
+2. Abra no Chrome do tablet o endereço que aparecer e digite a senha mostrada. O Chrome guarda essa senha depois da primeira vez.
 3. Peça: **"Abra o Power BI"**. Faça o login da Microsoft você mesmo, na tela do navegador.
 4. Peça o que quiser, por exemplo: *"Resuma a página de vendas do relatório X"*.
 
