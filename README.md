@@ -24,10 +24,14 @@ Tablet Android
 ## Instalar pelo Termux
 
 1. Instale o **Termux** pela [página oficial no GitHub](https://github.com/termux/termux-app/releases) (arquivo `arm64-v8a`). O Play Protect avisa que ele foi feito para um Android mais antigo; leia e decida se quer continuar.
-2. Copie a pasta deste repositório para dentro do Termux e rode:
+2. Abra o Termux e rode, um de cada vez (se ele perguntar sobre um arquivo de configuração, aperte Enter):
 
 ```sh
-bash claude-tablet-bi/termux.sh
+pkg upgrade -y && pkg install -y git
+```
+
+```sh
+git clone https://github.com/reboldrin83-max/claude-tablet-bi && bash claude-tablet-bi/termux.sh
 ```
 
 O Debian fica separado dos arquivos do tablet. Feche o Claude para desligar também a tela do navegador. Depois disso, abrir o Termux já liga o Claude e, com o login feito, mostra o navegador.
