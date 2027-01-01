@@ -82,6 +82,11 @@ for a in CLAUDE.md .mcp.json .claude/settings.json; do
     if [ -e "$PASTA/$a" ]; then echo "Mantido: $a"; else cp "$ORIGEM/modelo/$a" "$PASTA/$a"; fi
 done
 
+# No Termux o Android não permite o isolamento interno do Chromium, e sem isto ele não abre.
+if [ "${CTB_TERMUX:-}" = 1 ] && ! grep -q -- '--no-sandbox' "$PASTA/.mcp.json"; then
+    sed -i 's|"--executable-path"|"--no-sandbox", "--executable-path"|' "$PASTA/.mcp.json"
+fi
+
 if [ ! -s "$CONFIG/vnc.senha" ]; then
     (umask 077; openssl rand -hex 4 > "$CONFIG/senha.txt"; vncpasswd -f < "$CONFIG/senha.txt" > "$CONFIG/vnc.senha")
 fi
