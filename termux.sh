@@ -27,6 +27,7 @@ if ! no_debian -- true >/dev/null 2>&1; then
 fi
 
 passo "Preparando o usuário do Debian"
+# shellcheck disable=SC2016 # quem expande é o sh dentro do Debian
 no_debian -- env DEBIAN_FRONTEND=noninteractive sh -eu -c '
     command -v sudo >/dev/null 2>&1 || { apt-get update; apt-get install -y --no-install-recommends sudo; }
     id "$1" >/dev/null 2>&1 || useradd -m -s /bin/bash "$1"
