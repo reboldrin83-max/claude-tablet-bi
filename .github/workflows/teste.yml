@@ -1,0 +1,32 @@
+name: teste
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        debian: ["12", "13"]
+    container: debian:${{ matrix.debian }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar usuário comum
+        run: |
+          apt-get update
+          apt-get install -y sudo shellcheck
+          useradd -m -s /bin/bash tablet
+          echo 'tablet ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/tablet
+          cp -r . /home/tablet/repo
+          chown -R tablet:tablet /home/tablet/repo
+      - name: Analisar scripts
+        run: shellcheck ./*.sh
+      - name: Instalar
+        run: su - tablet -c 'sh repo/instalar.sh'
+      - name: Verificar
+        run: su - tablet -c '~/.local/bin/bi-verificar'
+      - name: Ligar e desligar a tela
+        run: su - tablet -c '~/.local/bin/bi --so-tela && ~/.local/bin/bi-parar'
+      - name: Abrir o controle do navegador
+        run: su - tablet -c '~/.local/share/claude-tablet-bi/node/bin/node ~/.local/share/claude-tablet-bi/node_modules/@playwright/mcp/cli.js --version'

@@ -1,0 +1,7 @@
+node_modules/
+perfil/
+saida/
+*.log
+senha.txt
+vnc.senha
+.credentials.json

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "${HOME}/.local/share/claude-tablet-bi/node/bin/node",
+      "args": [
+        "${HOME}/.local/share/claude-tablet-bi/node_modules/@playwright/mcp/cli.js",
+        "--executable-path", "/usr/bin/chromium",
+        "--user-data-dir", "${HOME}/.local/share/claude-tablet-bi/perfil",
+        "--output-dir", "${HOME}/powerbi/saida"
+      ],
+      "env": { "DISPLAY": ":7" }
+    }
+  }
+}
